@@ -1,0 +1,476 @@
+{
+ "jahr": 2026,
+ "rev": 1,
+ "stand": "2026-11-30",
+ "bahnUebertrag": 495,
+ "bahn": [
+  30,
+  40,
+  40,
+  20,
+  20,
+  20,
+  20,
+  20,
+  40,
+  30,
+  20,
+  0
+ ],
+ "ausgaben": [
+  {
+   "text": "Essen",
+   "betrag": 1100
+  }
+ ],
+ "spieler": [
+  {
+   "name": "Edi",
+   "ueb": {
+    "beitrag": 320,
+    "figuren": 59.5,
+    "raenge": 34,
+    "fuenf": 10,
+    "busse": 0
+   },
+   "m": [
+    {
+     "rang": 4,
+     "beitrag": 0,
+     "figuren": 0,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 20
+    },
+    {
+     "rang": 4,
+     "beitrag": 20,
+     "figuren": 4,
+     "raenge": 4,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 20,
+     "figuren": 8,
+     "raenge": 5,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 20,
+     "figuren": 2,
+     "raenge": 3,
+     "fuenf": 0,
+     "stern": true,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 0.5,
+     "raenge": 4,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 0,
+     "raenge": 3,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 20,
+     "figuren": 1,
+     "raenge": 3,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 3.5,
+     "raenge": 0,
+     "fuenf": 5,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 6.5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 5,
+     "raenge": 1,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 2,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    null
+   ]
+  },
+  {
+   "name": "Christian",
+   "ueb": {
+    "beitrag": 320,
+    "figuren": 59,
+    "raenge": 12,
+    "fuenf": 10,
+    "busse": 0
+   },
+   "m": [
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 2.5,
+     "raenge": 1,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 6.5,
+     "raenge": 2,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 5.5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 2.5,
+     "raenge": 1,
+     "fuenf": 5,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 1,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 1,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 1,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 4.5,
+     "raenge": 0,
+     "fuenf": 5,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 10,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 0,
+     "raenge": 4.5,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 2.5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    null
+   ]
+  },
+  {
+   "name": "Hans Kessler",
+   "ueb": {
+    "beitrag": 300,
+    "figuren": 64.5,
+    "raenge": 10,
+    "fuenf": 10,
+    "busse": 20
+   },
+   "m": [
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 1.5,
+     "raenge": 4,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 3,
+     "beitrag": 20,
+     "figuren": 6,
+     "raenge": 1,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 2.5,
+     "raenge": 0,
+     "fuenf": 5,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 0.5,
+     "raenge": 1,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 0,
+     "figuren": 0,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 30
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 0.5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 4.5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": true,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 8.5,
+     "raenge": 1,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 4,
+     "raenge": 1,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 3,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    null
+   ]
+  },
+  {
+   "name": "Hans",
+   "ueb": {
+    "beitrag": 280,
+    "figuren": 59,
+    "raenge": 20,
+    "fuenf": 15,
+    "busse": 50
+   },
+   "m": [
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 2,
+     "raenge": 0,
+     "fuenf": 1,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 3.5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 6,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 1,
+     "beitrag": 20,
+     "figuren": 2,
+     "raenge": 0,
+     "fuenf": 5,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 0,
+     "figuren": 0,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 30
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 1,
+     "raenge": 2,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 2,
+     "beitrag": 20,
+     "figuren": 0.5,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 20,
+     "figuren": 5.5,
+     "raenge": 0,
+     "fuenf": 5,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 20,
+     "figuren": 10.5,
+     "raenge": 5,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 20,
+     "figuren": 6.5,
+     "raenge": 3,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 0
+    },
+    {
+     "rang": 4,
+     "beitrag": 0,
+     "figuren": 0,
+     "raenge": 0,
+     "fuenf": 0,
+     "stern": false,
+     "busse": 20
+    },
+    null
+   ]
+  }
+ ]
+}
