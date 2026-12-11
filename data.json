@@ -1,6 +1,6 @@
 {
  "jahr": 2026,
- "rev": 2,
+ "rev": 3,
  "stand": "2026-12-11",
  "bahnUebertrag": 495,
  "bahn": [
@@ -15,7 +15,7 @@
   40,
   30,
   20,
-  20
+  0
  ],
  "ausgaben": [
   {
@@ -133,15 +133,7 @@
      "stern": false,
      "busse": 0
     },
-    {
-     "rang": 1,
-     "beitrag": 20,
-     "figuren": 5,
-     "raenge": 10,
-     "fuenf": 0,
-     "stern": false,
-     "busse": 0
-    }
+    null
    ]
   },
   {
@@ -253,15 +245,7 @@
      "stern": false,
      "busse": 0
     },
-    {
-     "rang": 2,
-     "beitrag": 20,
-     "figuren": 2.5,
-     "raenge": 5,
-     "fuenf": 0,
-     "stern": false,
-     "busse": 0
-    }
+    null
    ]
   },
   {
@@ -373,15 +357,7 @@
      "stern": false,
      "busse": 0
     },
-    {
-     "rang": 4,
-     "beitrag": 0,
-     "figuren": 0,
-     "raenge": 0,
-     "fuenf": 0,
-     "stern": false,
-     "busse": 20
-    }
+    null
    ]
   },
   {
@@ -493,15 +469,7 @@
      "stern": false,
      "busse": 20
     },
-    {
-     "rang": 3,
-     "beitrag": 20,
-     "figuren": 3.5,
-     "raenge": 8,
-     "fuenf": 0,
-     "stern": false,
-     "busse": 0
-    }
+    null
    ]
   }
  ]
