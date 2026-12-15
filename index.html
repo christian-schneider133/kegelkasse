@@ -211,6 +211,7 @@ function render(){
 /* ---------- Laden ---------- */
 function useData(d,label){if(d&&d.spieler&&(d.rev||0)>=(D.rev||0)){D=d;src=label;return true}return false}
 async function load(){
+ if(ls.get('kk-pending')&&!ls.get('kk-token')){ls.del('kk-pending');ls.del('kk-data')}
  const cache=ls.get('kk-data');pending=!!ls.get('kk-pending');
  if(cache)useData(cache,'auf diesem Handy gespeichert');
  render();
@@ -245,7 +246,7 @@ function editView(){
   <div class="row2"><div class="fld"><label>Striche</label><div class="step"><button data-st="-1" aria-label="Strich weniger">−</button><b>${f.striche}</b><button data-st="1" aria-label="Strich mehr">+</button></div><span class="mute" style="font-size:13px">= Fr. ${fr(f.striche/2)}</span></div>
   <div class="fld"><label for="rg${i}">Ranggeld Fr.</label><input id="rg${i}" data-k="raenge" type="number" inputmode="decimal" step="0.5" value="${f.raenge}"></div></div>`}</div>`}).join('')}
  <div class="msg" id="amsg"></div>
- <div class="bar"><button class="btn red" id="save">Monat speichern</button><button class="btn" id="up"${tok?'':' disabled'}>Hochladen</button><button class="btn alt" id="del">Monat leeren</button></div>
+ <div class="bar"><button class="btn red" id="save">Monat speichern</button><button class="btn" id="up"${tok?'':' disabled'}>Hochladen</button><button class="btn alt" id="del">Monat leeren</button>${pending?'<button class="btn alt" id="disc">Änderungen verwerfen</button>':''}</div>
  <h3 style="margin:24px 0 8px">Ausgaben aus der Kasse</h3>
  <div id="exl">${D.ausgaben.map((e,i)=>`<div class="ex"><span>${esc(e.text)}</span><span class="num">Fr. ${fr(+e.betrag||0)} <button data-x="${i}">Entfernen</button></span></div>`).join('')}</div>
  <div class="row2" style="margin-top:8px"><input id="ext" placeholder="z. B. Essen" aria-label="Ausgabe"><input id="exb" type="number" inputmode="decimal" placeholder="Betrag Fr." aria-label="Betrag"></div>
@@ -261,7 +262,7 @@ function editView(){
   pc.querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=sg.dataset.k,v=b.dataset.v;f[k]=k==='status'?v:+v;editView()});
   pc.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{f.striche=Math.max(0,f.striche+ +b.dataset.st);editView()});
   const rg=pc.querySelector('[data-k=raenge]');if(rg)rg.oninput=e=>f.raenge=+e.target.value||0});
- $('save').onclick=save;$('up').onclick=upload;$('del').onclick=()=>{D.spieler.forEach(s=>s.m[am]=null);D.bahn[am]=0;commit('Monat geleert')};
+ if($('disc'))$('disc').onclick=discard;$('save').onclick=save;$('up').onclick=upload;$('del').onclick=()=>{D.spieler.forEach(s=>s.m[am]=null);D.bahn[am]=0;commit('Monat geleert')};
  body().querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{D.ausgaben.splice(+b.dataset.x,1);commit('Ausgabe entfernt')});
  $('exadd').onclick=()=>{const t=$('ext').value.trim(),b=+$('exb').value;if(!t||!b){msg('Text und Betrag eingeben','err');return}D.ausgaben.push({text:t,betrag:b});commit('Ausgabe hinzugefügt')};
  $('tokSave').onclick=()=>{const t=$('tok').value.trim();if(!t){msg('Bitte Schlüssel einfügen','err');return}ls.set('kk-token',t);editView();msg('Schlüssel gespeichert','ok')};
@@ -276,7 +277,8 @@ function save(){
   s.m[am]={rang:r,beitrag:f.status==='da'?20:0,figuren:f.status==='da'?f.striche/2:0,raenge:f.status==='da'?f.raenge:0,fuenf:form.five>=0&&form.five!==i?5:0,stern:form.five===i,busse:f.status==='weg'?f.busse:0}});
  D.bahn[am]=form.bahn;commit(`${MONL[am]} gespeichert – auf diesem Handy`);
 }
-function commit(t){D.rev=(D.rev||0)+1;D.stand=new Date().toLocaleDateString('sv-SE');pending=true;src='auf diesem Handy geändert';ls.set('kk-data',D);ls.set('kk-pending',1);render();loadForm(am);editView();msg(t+'. Jetzt «Hochladen», damit alle es sehen.','ok')}
+function commit(t){D.rev=(D.rev||0)+1;D.stand=new Date().toLocaleDateString('sv-SE');pending=true;src='auf diesem Handy geändert';ls.set('kk-data',D);ls.set('kk-pending',1);render();loadForm(am);editView();msg(ls.get('kk-token')?t+'. Jetzt «Hochladen», damit alle es sehen.':t+' – nur zum Ausprobieren: Auf diesem Gerät ist kein Schlüssel. Mit «Änderungen verwerfen» kommt der offizielle Stand zurück.','ok')}
+function discard(){ls.del('kk-pending');ls.del('kk-data');pending=false;D=JSON.parse(JSON.stringify(SEED));src='eingebaut';form=null;load().then(()=>{loadForm(Math.min(11,lastMonth()+1));editView();msg('Änderungen verworfen – offizieller Stand geladen','ok')})}
 async function upload(){
  const t=ls.get('kk-token');if(!t){msg('Zuerst den Schlüssel einrichten','err');return}
  msg('Lade hoch …');const url=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.path}`,h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
