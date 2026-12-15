@@ -153,7 +153,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);backgro
 
 <script>
 {
-const CONFIG={owner:'christian-schneider133',repo:'kegelkasse',path:'data.json',pinHash:'03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'};
+const CONFIG={owner:'christian-schneider133',repo:'kegelkasse',path:'data.json',pinHashes:['03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4','499bc7df9d8873c1c38e6898177c343b2a34d2eb43178a9eb4efcb993366c8cd']};
 const MON=['Jan','Feb','März','April','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'];
 const MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const mk=(rang,beitrag,figuren,raenge,fuenf,busse)=>rang.map((r,i)=>r==null?null:{rang:r,beitrag:beitrag[i],figuren:figuren[i],raenge:raenge[i],fuenf:fuenf[i]==='*'?0:fuenf[i],stern:fuenf[i]==='*',busse:busse[i]});
@@ -227,7 +227,7 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 function openAdm(){$('adm').classList.add('on');document.body.style.overflow='hidden';unlocked?editView():pinView()}
 function closeAdm(){$('adm').classList.remove('on');document.body.style.overflow=''}
 function pinView(){body().innerHTML=`<div class="pinpad"><h2>PIN eingeben</h2><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN"><div class="msg" id="pmsg"></div><button class="btn red" id="pinGo" style="width:100%">Weiter</button></div>`;
- const go=async()=>{if(await sha($("pinIn").value)===CONFIG.pinHash){unlocked=true;editView()}else{$('pmsg').textContent='PIN falsch';$('pmsg').className='msg err'}};
+ const go=async()=>{if(CONFIG.pinHashes.includes(await sha($("pinIn").value))){unlocked=true;editView()}else{$('pmsg').textContent='PIN falsch';$('pmsg').className='msg err'}};
  $('pinGo').onclick=go;$("pinIn").onkeydown=e=>{if(e.key==='Enter')go()};$("pinIn").focus()}
 function loadForm(i){am=i;const five=D.spieler.findIndex(s=>s.m[i]&&s.m[i].stern);
  form={bahn:+D.bahn[i]||0,five,p:D.spieler.map(s=>{const m=s.m[i];if(!m)return{rang:0,status:'da',busse:20,striche:0,raenge:0};
