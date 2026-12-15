@@ -1,6 +1,6 @@
 {
  "jahr": 2026,
- "rev": 5,
+ "rev": 6,
  "stand": "2026-12-11",
  "bahnUebertrag": 495,
  "bahn": [
@@ -361,7 +361,7 @@
    ]
   },
   {
-   "name": "Hans",
+   "name": "Hans Lötscher",
    "ueb": {
     "beitrag": 280,
     "figuren": 59,
