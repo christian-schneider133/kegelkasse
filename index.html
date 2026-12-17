@@ -162,7 +162,7 @@ const SEED={jahr:2026,rev:1,stand:'2026-11-30',bahnUebertrag:495,bahn:[30,40,40,
  {name:'Edi',ueb:{beitrag:320,figuren:59.5,raenge:34,fuenf:10,busse:0},m:mk(z([4,4,4,4,3,3,4,2,3,3,3]).map((v,i)=>i<11?v:null),z([0,20,20,20,20,20,20,20,20,20,20]),z([0,4,8,2,.5,0,1,3.5,6.5,5,2]),z([0,4,5,3,4,3,3,0,0,1,0]),z([0,0,0,'*',0,0,0,5,0,0,0]),z([20]))},
  {name:'Christian',ueb:{beitrag:320,figuren:59,raenge:12,fuenf:10,busse:0},m:mk(z([2,3,1,3,1,1,3,3,2,1,1]).map((v,i)=>i<11?v:null),z(Array(11).fill(20)),z([2.5,6.5,5.5,2.5,1,1,1,4.5,10,0,2.5]),z([1,2,0,1,0,0,0,0,0,4.5,0]),z([0,0,0,5,0,0,0,5,0,0,0]),z([]))},
  {name:'Hans Kessler',ueb:{beitrag:300,figuren:64.5,raenge:10,fuenf:10,busse:20},m:mk(z([3,2,3,2,2,4,1,1,1,2,2]).map((v,i)=>i<11?v:null),z([20,20,20,20,20,0,20,20,20,20,20]),z([1.5,5,6,2.5,.5,0,.5,4.5,8.5,4,3]),z([4,0,1,0,1,0,0,0,1,1,0]),z([0,0,0,5,0,0,0,'*',0,0,0]),z([0,0,0,0,0,30]))},
- {name:'Hans',ueb:{beitrag:280,figuren:59,raenge:20,fuenf:15,busse:50},m:mk(z([1,1,2,1,4,2,2,4,4,4,4]).map((v,i)=>i<11?v:null),z([20,20,20,20,0,20,20,20,20,20,0]),z([2,3.5,6,2,0,1,.5,5.5,10.5,6.5,0]),z([0,0,0,0,0,2,0,0,5,3,0]),z([1,0,0,5,0,0,0,5,0,0,0]),z([0,0,0,0,30,0,0,0,0,0,20]))}
+ {name:'Hans Lötscher',ueb:{beitrag:280,figuren:59,raenge:20,fuenf:15,busse:50},m:mk(z([1,1,2,1,4,2,2,4,4,4,4]).map((v,i)=>i<11?v:null),z([20,20,20,20,0,20,20,20,20,20,0]),z([2,3.5,6,2,0,1,.5,5.5,10.5,6.5,0]),z([0,0,0,0,0,2,0,0,5,3,0]),z([1,0,0,5,0,0,0,5,0,0,0]),z([0,0,0,0,30,0,0,0,0,0,20]))}
 ]};
 
 const $=id=>document.getElementById(id);
@@ -243,7 +243,7 @@ function editView(){
   <div class="seg" data-k="status"><button data-v="da" class="${f.status==='da'?'on':''}">Gekegelt</button><button data-v="weg" class="${f.status==='weg'?'on':''}">Gefehlt / verletzt</button></div>
   ${f.status==='weg'?`<div class="fld"><label>Busse Fr.</label><div class="seg" data-k="busse">${[20,30].map(v=>`<button data-v="${v}" class="${f.busse===v?'on':''}">${v}</button>`).join('')}</div></div>`:`
   <div class="fld"><label>Rang</label><div class="seg" data-k="rang">${[1,2,3,4].map(v=>`<button data-v="${v}" class="${f.rang===v?'on':''}">${v}</button>`).join('')}</div></div>
-  <div class="row2"><div class="fld"><label>Striche</label><div class="step"><button data-st="-1" aria-label="Strich weniger">−</button><b>${f.striche}</b><button data-st="1" aria-label="Strich mehr">+</button></div><span class="mute" style="font-size:13px">= Fr. ${fr(f.striche/2)}</span></div>
+  <div class="row2"><div class="fld"><label>Striche</label><select data-k="striche" aria-label="Anzahl Striche">${Array.from({length:Math.max(61,f.striche+1)},(_,n)=>`<option value="${n}"${n===f.striche?' selected':''}>${n} ${n===1?'Strich':'Striche'}</option>`).join('')}</select><span class="mute" style="font-size:13px">= Fr. ${fr(f.striche/2)}</span></div>
   <div class="fld"><label for="rg${i}">Ranggeld Fr.</label><input id="rg${i}" data-k="raenge" type="number" inputmode="decimal" step="0.5" value="${f.raenge}"></div></div>`}</div>`}).join('')}
  <div class="msg" id="amsg"></div>
  <div class="bar"><button class="btn red" id="save">Monat speichern</button><button class="btn" id="up"${tok?'':' disabled'}>Hochladen</button><button class="btn alt" id="del">Monat leeren</button>${pending?'<button class="btn alt" id="disc">Änderungen verwerfen</button>':''}</div>
@@ -260,7 +260,7 @@ function editView(){
  $('five').onchange=e=>form.five=+e.target.value;
  body().querySelectorAll('.pc').forEach(pc=>{const f=form.p[+pc.dataset.i];
   pc.querySelectorAll('.seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=sg.dataset.k,v=b.dataset.v;f[k]=k==='status'?v:+v;editView()});
-  pc.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{f.striche=Math.max(0,f.striche+ +b.dataset.st);editView()});
+  const sc=pc.querySelector('[data-k=striche]');if(sc)sc.onchange=e=>{f.striche=+e.target.value;editView()};
   const rg=pc.querySelector('[data-k=raenge]');if(rg)rg.oninput=e=>f.raenge=+e.target.value||0});
  if($('disc'))$('disc').onclick=discard;$('save').onclick=save;$('up').onclick=upload;$('del').onclick=()=>{D.spieler.forEach(s=>s.m[am]=null);D.bahn[am]=0;commit('Monat geleert')};
  body().querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{D.ausgaben.splice(+b.dataset.x,1);commit('Ausgabe entfernt')});
